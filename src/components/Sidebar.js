@@ -16,7 +16,7 @@ import {
     Leaf,
     Carrot
 } from "lucide-react";
-import { BsGenderNeuter } from "react-icons/bs";
+import { BsGenderNeuter, BsPersonAdd } from "react-icons/bs";
 import logo from "../assets/logo.png"
 import { FaPercentage } from "react-icons/fa";
 import Swal from "sweetalert2";
@@ -33,7 +33,8 @@ const navItems = [
             { to: "/dashboard/customers", label: "Total Users", icon: Eye }
         ],
     },
-    { to: "/dashboard/category", label: "Category", icon: BsGenderNeuter },
+    { to: "/dashboard/category", label: "Hostel Category", icon: BsGenderNeuter },
+    { to: "/dashboard/job-category", label: "Job Category", icon: BsPersonAdd },
     { to: "/dashboard/offers", label: "Offers", icon: FaPercentage },
     {
         to: "/dashboard/create-product",
