@@ -23,10 +23,18 @@ import {
 } from "lucide-react";
 import { FaPercentage } from "react-icons/fa";
 
+// ==========================================
+// TABS
+// ==========================================
+
 const tabs = [
   { key: "users", label: "Users", icon: Users },
   { key: "vendors", label: "Vendors", icon: UserCircle },
 ];
+
+// ==========================================
+// ICON COLORS
+// ==========================================
 
 const iconColors = {
   blue: {
@@ -67,6 +75,10 @@ const iconColors = {
   },
 };
 
+// ==========================================
+// ALERT
+// ==========================================
+
 const showAlert = (icon, title, text) => {
   Swal.fire({
     icon,
@@ -91,6 +103,7 @@ const showAlert = (icon, title, text) => {
 
 const StatCard = ({ card, navigate }) => {
   const c = iconColors[card.ic];
+
   const percentage =
     card.total > 0 ? (card.value / card.total) * 100 : 0;
 
@@ -99,6 +112,7 @@ const StatCard = ({ card, navigate }) => {
       onClick={() => navigate(card.route)}
       className={`relative cursor-pointer rounded-2xl p-4 border ${c.border} ${c.bg} ${c.hover} hover:-translate-y-0.5 hover:shadow-xl transition-all duration-200 group overflow-hidden`}
     >
+      {/* Progress Bar */}
       <div
         className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-emerald-500 to-emerald-400 transition-all duration-500"
         style={{ width: `${percentage}%` }}
@@ -126,6 +140,7 @@ const StatCard = ({ card, navigate }) => {
 
       <div className="mt-3 flex items-center gap-1 text-white/40 text-xs font-semibold group-hover:text-white/70 transition-colors">
         View Details
+
         <ArrowUpRight
           size={12}
           className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
@@ -143,7 +158,6 @@ const CombinedHostelCard = ({ card, navigate }) => {
   return (
     <div className="rounded-2xl border border-white/10 bg-white/[0.03] overflow-hidden">
       <div className="grid grid-cols-2 divide-x divide-white/10">
-
         {card.cards.map((item, index) => {
           const c = iconColors[item.ic];
           const Icon = item.icon;
@@ -153,9 +167,11 @@ const CombinedHostelCard = ({ card, navigate }) => {
               key={index}
               className="p-3 sm:p-5 min-w-0"
             >
-              {/* Card Heading */}
+              {/* Heading */}
               <div className="flex items-center gap-2 mb-4">
-                <div className={`p-2 rounded-lg ${c.bg} border ${c.border}`}>
+                <div
+                  className={`p-2 rounded-lg ${c.bg} border ${c.border}`}
+                >
                   <Icon size={16} className={c.text} />
                 </div>
 
@@ -192,7 +208,6 @@ const CombinedHostelCard = ({ card, navigate }) => {
             </div>
           );
         })}
-
       </div>
     </div>
   );
@@ -239,56 +254,75 @@ const BrandoComponent = () => {
 
   const intervalRef = useRef(null);
 
+  // ==========================================
+  // STATISTICS STATE
+  // ==========================================
+
   const [stats, setStats] = useState({
     usersToday: 0,
     usersTotal: 0,
+
     vendorsToday: 0,
     vendorsTotal: 0,
+
     userOrdersToday: 0,
     userOrdersTotal: 0,
+
     vendorOrdersToday: 0,
     vendorOrdersTotal: 0,
-    hostelToday: 0,
-    hostelTotal: 0,
+
+    hostelsToday: 0,
+    hostelsTotal: 0,
+
+    hostelBookingsToday: 0,
+    hostelBookingsTotal: 0,
   });
 
   // ==========================================
-  // FETCH STATISTICS
+  // FETCH DASHBOARD STATISTICS
   // ==========================================
 
   const fetchStats = useCallback(async (showNotification = false) => {
     try {
       setIsLoading(true);
 
-      const [
-        usersRes,
-        vendorsRes,
-        userOrdersRes,
-        vendorOrdersRes,
-        hostelRes,
-      ] = await Promise.all([
-        axios.get("https://api.brando.org.in/api/admin/stats/users"),
-        axios.get("https://api.brando.org.in/api/admin/stats/vendors"),
-        axios.get("https://api.brando.org.in/api/admin/stats/user-orders"),
-        axios.get("https://api.brando.org.in/api/admin/stats/vendor-orders"),
-        axios.get("https://api.brando.org.in/api/admin/stats/hostel-bookings"),
-      ]);
+      const response = await axios.get(
+        "https://api.brando.org.in/api/admin/stats/dashboard"
+      );
+
+      const dashboardData = response.data?.data;
+
+      if (!response.data?.success || !dashboardData) {
+        throw new Error("Invalid dashboard statistics response");
+      }
 
       const newStats = {
-        usersToday: usersRes.data?.data?.today?.count || 0,
-        usersTotal: usersRes.data?.data?.total?.count || 0,
+        // USERS
+        usersToday: dashboardData.users?.today?.count || 0,
+        usersTotal: dashboardData.users?.total?.count || 0,
 
-        vendorsToday: vendorsRes.data?.data?.today?.count || 0,
-        vendorsTotal: vendorsRes.data?.data?.total?.count || 0,
+        // VENDORS
+        vendorsToday: dashboardData.vendors?.today?.count || 0,
+        vendorsTotal: dashboardData.vendors?.total?.count || 0,
 
-        userOrdersToday: userOrdersRes.data?.data?.today?.count || 0,
-        userOrdersTotal: userOrdersRes.data?.data?.total?.count || 0,
+        // USER ORDERS
+        userOrdersToday: dashboardData.userOrders?.today?.count || 0,
+        userOrdersTotal: dashboardData.userOrders?.total?.count || 0,
 
-        vendorOrdersToday: vendorOrdersRes.data?.data?.today?.count || 0,
-        vendorOrdersTotal: vendorOrdersRes.data?.data?.total?.count || 0,
+        // VENDOR ORDERS
+        vendorOrdersToday: dashboardData.vendorOrders?.today?.count || 0,
+        vendorOrdersTotal: dashboardData.vendorOrders?.total?.count || 0,
 
-        hostelToday: hostelRes.data?.data?.today?.count || 0,
-        hostelTotal: hostelRes.data?.data?.total?.count || 0,
+        // HOSTELS
+        hostelsToday: dashboardData.hostels?.today?.count || 0,
+        hostelsTotal: dashboardData.hostels?.total?.count || 0,
+
+        // HOSTEL BOOKINGS
+        hostelBookingsToday:
+          dashboardData.hostelBookings?.today?.count || 0,
+
+        hostelBookingsTotal:
+          dashboardData.hostelBookings?.total?.count || 0,
       };
 
       setStats(newStats);
@@ -299,17 +333,17 @@ const BrandoComponent = () => {
         showAlert(
           "success",
           "Data Updated",
-          "Statistics refreshed successfully"
+          "Dashboard statistics refreshed successfully"
         );
       }
     } catch (error) {
-      console.error("Stats Fetch Error:", error);
+      console.error("Dashboard Stats Fetch Error:", error);
 
       if (showNotification) {
         showAlert(
           "error",
           "Fetch Failed",
-          "Could not update statistics"
+          "Could not update dashboard statistics"
         );
       }
     } finally {
@@ -376,49 +410,59 @@ const BrandoComponent = () => {
   // ==========================================
 
   const data = {
+    // ========================================
+    // USERS TAB
+    // ========================================
+
     users: {
       sections: [
+        // BOOK HOSTEL & ADD HOSTEL
         {
           label: "Book Hostel & Add Hostel",
           combined: true,
+
           cards: [
             {
               title: "Book Hostel",
               icon: CalendarDays,
               ic: "blue",
+
               items: [
                 {
                   label: "Today Bookings",
-                  value: stats.hostelToday,
+                  value: stats.hostelBookingsToday,
                   route: "/dashboard/bookings?filter=today",
                 },
                 {
                   label: "Total Bookings",
-                  value: stats.hostelTotal,
+                  value: stats.hostelBookingsTotal,
                   route: "/dashboard/bookings",
                 },
               ],
             },
+
             {
               title: "Add Hostel",
               icon: Users,
               ic: "teal",
+
               items: [
                 {
                   label: "Today Hostels",
-                  value: 0,
-                  route: "/dashboard/hostels",
+                  value: stats.hostelsToday,
+                  route: "/dashboard/hostels?filter=today",
                 },
                 {
                   label: "Total Hostels",
-                  value: 0,
-                  route: "/dashboard/hostels",
+                  value: stats.hostelsTotal,
+                  route: "/dashboard/hostels?filter=total",
                 },
               ],
             },
           ],
         },
 
+        // USERS
         {
           label: "Users",
           cards: [
@@ -441,6 +485,7 @@ const BrandoComponent = () => {
           ],
         },
 
+        // SHOPPING ORDERS
         {
           label: "Shopping Orders",
           cards: [
@@ -448,7 +493,8 @@ const BrandoComponent = () => {
               title: "Today's orders",
               value: stats.userOrdersToday,
               total: stats.userOrdersTotal,
-              route: "/dashboard/product-bookings?filter=today&orderType=user",
+              route:
+                "/dashboard/product-bookings?filter=today&orderType=user",
               icon: ShoppingBag,
               ic: "coral",
             },
@@ -456,28 +502,30 @@ const BrandoComponent = () => {
               title: "Total orders",
               value: stats.userOrdersTotal,
               total: stats.userOrdersTotal,
-              route: "/dashboard/product-bookings?orderType=user",
+              route:
+                "/dashboard/product-bookings?orderType=user",
               icon: Receipt,
               ic: "pink",
             },
           ],
         },
 
+        // HOSTEL BOOKINGS
         {
           label: "Hostel Bookings",
           cards: [
             {
               title: "Today's bookings",
-              value: stats.hostelToday,
-              total: stats.hostelTotal,
+              value: stats.hostelBookingsToday,
+              total: stats.hostelBookingsTotal,
               route: "/dashboard/bookings?filter=today",
               icon: CalendarDays,
               ic: "purple",
             },
             {
               title: "Total bookings",
-              value: stats.hostelTotal,
-              total: stats.hostelTotal,
+              value: stats.hostelBookingsTotal,
+              total: stats.hostelBookingsTotal,
               route: "/dashboard/bookings",
               icon: CalendarDays,
               ic: "amber",
@@ -486,6 +534,7 @@ const BrandoComponent = () => {
         },
       ],
 
+      // QUICK LINKS
       quickLinks: [
         {
           label: "Banners",
@@ -513,6 +562,10 @@ const BrandoComponent = () => {
         },
       ],
     },
+
+    // ========================================
+    // VENDORS TAB
+    // ========================================
 
     vendors: {
       sections: [
@@ -545,7 +598,8 @@ const BrandoComponent = () => {
               title: "Today's orders",
               value: stats.vendorOrdersToday,
               total: stats.vendorOrdersTotal,
-              route: "/dashboard/product-bookings?filter=today&orderType=vendor",
+              route:
+                "/dashboard/product-bookings?filter=today&orderType=vendor",
               icon: ShoppingBag,
               ic: "amber",
             },
@@ -553,7 +607,8 @@ const BrandoComponent = () => {
               title: "Total orders",
               value: stats.vendorOrdersTotal,
               total: stats.vendorOrdersTotal,
-              route: "/dashboard/product-bookings?orderType=vendor",
+              route:
+                "/dashboard/product-bookings?orderType=vendor",
               icon: Package,
               ic: "coral",
             },
@@ -561,6 +616,7 @@ const BrandoComponent = () => {
         },
       ],
 
+      // QUICK LINKS
       quickLinks: [
         {
           label: "Banners",
@@ -585,38 +641,6 @@ const BrandoComponent = () => {
   };
 
   const current = data[activeTab];
-
-  // ==========================================
-  // SUMMARY STATS
-  // ==========================================
-
-  const getSummaryStats = () => {
-    if (activeTab === "users") {
-      const todayTotal =
-        stats.usersToday +
-        stats.userOrdersToday +
-        stats.hostelToday;
-
-      const overallTotal =
-        stats.usersTotal +
-        stats.userOrdersTotal +
-        stats.hostelTotal;
-
-      return { todayTotal, overallTotal };
-    } else {
-      const todayTotal =
-        stats.vendorsToday +
-        stats.vendorOrdersToday;
-
-      const overallTotal =
-        stats.vendorsTotal +
-        stats.vendorOrdersTotal;
-
-      return { todayTotal, overallTotal };
-    }
-  };
-
-  const summary = getSummaryStats();
 
   // ==========================================
   // JSX
@@ -651,7 +675,12 @@ const BrandoComponent = () => {
                 : "bg-gray-500/20 text-gray-400 border-gray-500/30 hover:bg-gray-500/30"
             }`}
           >
-            {autoRefresh ? <Pause size={14} /> : <Play size={14} />}
+            {autoRefresh ? (
+              <Pause size={14} />
+            ) : (
+              <Play size={14} />
+            )}
+
             {autoRefresh ? "Auto ON" : "Auto OFF"}
           </button>
 
@@ -666,6 +695,7 @@ const BrandoComponent = () => {
               size={14}
               className={isLoading ? "animate-spin" : ""}
             />
+
             Refresh
           </button>
 
@@ -686,6 +716,7 @@ const BrandoComponent = () => {
             ) : (
               <>
                 <Clock size={12} className="text-gray-400" />
+
                 <span className="text-xs font-semibold text-gray-400">
                   Paused
                 </span>
@@ -748,6 +779,7 @@ const BrandoComponent = () => {
               {sectionIdx === 0 && autoRefresh && (
                 <div className="flex items-center gap-1">
                   <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+
                   <span className="text-[9px] text-gray-500">
                     Live
                   </span>
@@ -755,7 +787,7 @@ const BrandoComponent = () => {
               )}
             </div>
 
-            {/* COMBINED HOSTEL CARD OR NORMAL STAT CARDS */}
+            {/* COMBINED HOSTEL CARD OR NORMAL CARDS */}
 
             {section.combined ? (
               <CombinedHostelCard
