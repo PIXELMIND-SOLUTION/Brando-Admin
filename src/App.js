@@ -28,6 +28,14 @@ import SingleUserPayments from "./views/Payments/SingleUserPayments";
 import HostelUsers from "./views/hostels/HostelUsers";
 import RecommendedHostels from "./views/hostels/RecommendedHostels";
 import BrandoComponent from "./pages/BrandoComponent";
+import WorkingPeople from "./views/BrandoDashboard/WorkingPeople";
+import BusinessOwners from "./views/BrandoDashboard/BusinessOwners";
+import AgriSell from "./views/BrandoDashboard/AgriSell";
+import AgriBuy from "./views/BrandoDashboard/AgriBuy";
+import Brands from "./views/BrandoDashboard/Brands";
+import Influencers from "./views/BrandoDashboard/Influencers";
+import Entrepreneurs from "./views/BrandoDashboard/Entrepreneurs";
+import Funders from "./views/BrandoDashboard/Funders";
 import AllProducts from "./views/products/AllProducts";
 import CreateProductAndCategory from "./views/products/CreateCategoryAndProduct";
 import ProductBanners from "./views/banners/ProductBanners";
@@ -51,6 +59,14 @@ const App = () => {
         <Route path="/dashboard" element={<AdminLayout />}>
 
           <Route index element={<BrandoComponent />} />
+          <Route path="working-people" element={<WorkingPeople />} />
+          <Route path="business-owners" element={<BusinessOwners />} />
+          <Route path="agri-sell" element={<AgriSell />} />
+          <Route path="agri-buy" element={<AgriBuy />} />
+          <Route path="brands" element={<Brands />} />
+          <Route path="influencers" element={<Influencers />} />
+          <Route path="entrepreneurs" element={<Entrepreneurs />} />
+          <Route path="funders" element={<Funders />} />
 
           <Route path="brando" element={<Dashboard />} />
 

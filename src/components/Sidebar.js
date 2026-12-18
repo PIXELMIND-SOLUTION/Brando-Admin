@@ -75,6 +75,42 @@ const navItems = [
         ],
     },
     {
+        to: "/dashboard/working-people",
+        label: "Working People & Business Owner",
+        icon: Briefcase,
+        children: [
+            { to: "/dashboard/working-people", label: "Working People", icon: Users },
+            { to: "/dashboard/business-owners", label: "Business Owner", icon: UserCircle },
+        ],
+    },
+    {
+        to: "/dashboard/agri-sell",
+        label: "Agri Sell & Agri Buy",
+        icon: Leaf,
+        children: [
+            { to: "/dashboard/agri-sell", label: "Agri Sell", icon: Carrot },
+            { to: "/dashboard/agri-buy", label: "Agri Buy", icon: Apple },
+        ],
+    },
+    {
+        to: "/dashboard/brands",
+        label: "Brand & Influencers",
+        icon: Building2,
+        children: [
+            { to: "/dashboard/brands", label: "Brand", icon: Building2 },
+            { to: "/dashboard/influencers", label: "Influencers", icon: UserCircle },
+        ],
+    },
+    {
+        to: "/dashboard/entrepreneurs",
+        label: "Entrepreneurs & Funders",
+        icon: Briefcase,
+        children: [
+            { to: "/dashboard/entrepreneurs", label: "Entrepreneurs", icon: UserPlus },
+            { to: "/dashboard/funders", label: "Funders", icon: DollarSign },
+        ],
+    },
+    {
         to: "/dashboard/bookings",
         label: "Bookings",
         icon: BookMarked,
