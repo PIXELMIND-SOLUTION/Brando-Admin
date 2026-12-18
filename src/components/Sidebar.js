@@ -14,7 +14,8 @@ import {
     Boxes,
     Apple,
     Leaf,
-    Carrot
+    Carrot,
+    Layers
 } from "lucide-react";
 import { BsGenderNeuter, BsPersonAdd } from "react-icons/bs";
 import logo from "../assets/logo.png"
@@ -33,8 +34,16 @@ const navItems = [
             { to: "/dashboard/customers", label: "Total Users", icon: Eye }
         ],
     },
-    { to: "/dashboard/category", label: "Hostel Category", icon: BsGenderNeuter },
-    { to: "/dashboard/job-category", label: "Job Category", icon: BsPersonAdd },
+    {
+        to: "/dashboard/category",
+        label: "Categories",
+        icon: Layers,
+        children: [
+            { to: "/dashboard/category", label: "Hostel Category", icon: BsGenderNeuter },
+            { to: "/dashboard/job-category", label: "Job Category", icon: BsPersonAdd },
+            { to: "/dashboard/agri-category", label: "Agri Category", icon: Leaf },
+        ],
+    },
     { to: "/dashboard/offers", label: "Offers", icon: FaPercentage },
     {
         to: "/dashboard/create-product",

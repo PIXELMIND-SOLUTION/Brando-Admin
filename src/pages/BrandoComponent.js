@@ -28,6 +28,7 @@ import { FaPercentage } from "react-icons/fa";
 // ==========================================
 
 const tabs = [
+  { key: "brando", label: "Brando", icon: Sparkles },
   { key: "users", label: "Users", icon: Users },
   { key: "vendors", label: "Vendors", icon: UserCircle },
 ];
@@ -214,6 +215,67 @@ const CombinedHostelCard = ({ card, navigate }) => {
 };
 
 // ==========================================
+// COMBINED CATEGORY CARD
+// ==========================================
+
+const CombinedCategoryCard = ({ card, navigate }) => {
+  return (
+    <div className="rounded-2xl border border-white/10 bg-white/[0.03] overflow-hidden">
+      <div className="grid grid-cols-2 divide-x divide-white/10">
+        {card.cards.map((item, index) => {
+          const c = iconColors[item.ic];
+          const Icon = item.icon;
+
+          return (
+            <div
+              key={index}
+              onClick={() => navigate(item.route)}
+              className="p-4 sm:p-5 min-w-0 cursor-pointer group"
+            >
+              <div className="flex items-center gap-2 mb-3">
+                <div className={`p-2 rounded-lg ${c.bg} border ${c.border}`}>
+                  <Icon size={16} className={c.text} />
+                </div>
+
+                <p className="text-xs sm:text-base font-bold text-white leading-tight">
+                  {item.title}
+                </p>
+              </div>
+
+              <div className="space-y-3">
+                {item.items.map((stat) => (
+                  <div
+                    key={stat.label}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      navigate(stat.route);
+                    }}
+                    className="cursor-pointer"
+                  >
+                    <p className="text-[10px] sm:text-xs text-gray-400 mb-1">
+                      {stat.label}
+                    </p>
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-xl sm:text-2xl font-black text-white">
+                        {stat.value?.toLocaleString() || 0}
+                      </span>
+                      <ArrowUpRight
+                        size={13}
+                        className={`${c.text} group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform flex-shrink-0`}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+// ==========================================
 // QUICK LINK CARD
 // ==========================================
 
@@ -246,7 +308,7 @@ const QuickLinkCard = ({ item, navigate }) => {
 const BrandoComponent = () => {
   const navigate = useNavigate();
 
-  const [activeTab, setActiveTab] = useState("users");
+  const [activeTab, setActiveTab] = useState("brando");
   const [autoRefresh, setAutoRefresh] = useState(true);
   const [lastUpdated, setLastUpdated] = useState(null);
   const [refreshCount, setRefreshCount] = useState(0);
@@ -276,6 +338,23 @@ const BrandoComponent = () => {
 
     hostelBookingsToday: 0,
     hostelBookingsTotal: 0,
+
+    workingPeopleToday: 0,
+    workingPeopleTotal: 0,
+    businessOwnersToday: 0,
+    businessOwnersTotal: 0,
+    agriSellToday: 0,
+    agriSellTotal: 0,
+    agriBuyToday: 0,
+    agriBuyTotal: 0,
+    brandsToday: 0,
+    brandsTotal: 0,
+    influencersToday: 0,
+    influencersTotal: 0,
+    entrepreneursToday: 0,
+    entrepreneursTotal: 0,
+    fundersToday: 0,
+    fundersTotal: 0,
   });
 
   // ==========================================
@@ -323,6 +402,24 @@ const BrandoComponent = () => {
 
         hostelBookingsTotal:
           dashboardData.hostelBookings?.total?.count || 0,
+
+        // PLATFORM CATEGORIES
+        workingPeopleToday: dashboardData.workingPeople?.today?.count || 0,
+        workingPeopleTotal: dashboardData.workingPeople?.total?.count || 0,
+        businessOwnersToday: dashboardData.businessOwners?.today?.count || 0,
+        businessOwnersTotal: dashboardData.businessOwners?.total?.count || 0,
+        agriSellToday: dashboardData.agriSell?.today?.count || 0,
+        agriSellTotal: dashboardData.agriSell?.total?.count || 0,
+        agriBuyToday: dashboardData.agriBuy?.today?.count || 0,
+        agriBuyTotal: dashboardData.agriBuy?.total?.count || 0,
+        brandsToday: dashboardData.brands?.today?.count || 0,
+        brandsTotal: dashboardData.brands?.total?.count || 0,
+        influencersToday: dashboardData.influencers?.today?.count || 0,
+        influencersTotal: dashboardData.influencers?.total?.count || 0,
+        entrepreneursToday: dashboardData.entrepreneurs?.today?.count || 0,
+        entrepreneursTotal: dashboardData.entrepreneurs?.total?.count || 0,
+        fundersToday: dashboardData.funders?.today?.count || 0,
+        fundersTotal: dashboardData.funders?.total?.count || 0,
       };
 
       setStats(newStats);
@@ -411,22 +508,19 @@ const BrandoComponent = () => {
 
   const data = {
     // ========================================
-    // USERS TAB
+    // BRANDO TAB
     // ========================================
 
-    users: {
+    brando: {
       sections: [
-        // BOOK HOSTEL & ADD HOSTEL
         {
           label: "Book Hostel & Add Hostel",
           combined: true,
-
           cards: [
             {
               title: "Book Hostel",
               icon: CalendarDays,
               ic: "blue",
-
               items: [
                 {
                   label: "Today Bookings",
@@ -440,12 +534,10 @@ const BrandoComponent = () => {
                 },
               ],
             },
-
             {
               title: "Add Hostel",
               icon: Users,
               ic: "teal",
-
               items: [
                 {
                   label: "Today Hostels",
@@ -461,7 +553,184 @@ const BrandoComponent = () => {
             },
           ],
         },
+        {
+          label: "Working People & Business Owner",
+          combined: "category",
+          cards: [
+            {
+              title: "Working People",
+              items: [
+                {
+                  label: "Today",
+                  value: stats.workingPeopleToday,
+                  route: "/dashboard/customers?filter=today",
+                },
+                {
+                  label: "Total",
+                  value: stats.workingPeopleTotal,
+                  route: "/dashboard/customers",
+                },
+              ],
+              route: "/dashboard/customers",
+              icon: Users,
+              ic: "blue",
+            },
+            {
+              title: "Business Owner",
+              items: [
+                {
+                  label: "Today",
+                  value: stats.businessOwnersToday,
+                  route: "/dashboard/vendors?filter=today",
+                },
+                {
+                  label: "Total",
+                  value: stats.businessOwnersTotal,
+                  route: "/dashboard/vendors",
+                },
+              ],
+              route: "/dashboard/vendors",
+              icon: UserCircle,
+              ic: "teal",
+            },
+          ],
+        },
+        {
+          label: "AgriSell & Agri Buy",
+          combined: "category",
+          cards: [
+            {
+              title: "AgriSell",
+              items: [
+                {
+                  label: "Today",
+                  value: stats.agriSellToday,
+                  route: "/dashboard/customers?filter=today",
+                },
+                {
+                  label: "Total",
+                  value: stats.agriSellTotal,
+                  route: "/dashboard/customers",
+                },
+              ],
+              route: "/dashboard/customers",
+              icon: ShoppingBag,
+              ic: "teal",
+            },
+            {
+              title: "Agri Buy",
+              items: [
+                {
+                  label: "Today",
+                  value: stats.agriBuyToday,
+                  route: "/dashboard/customers?filter=today",
+                },
+                {
+                  label: "Total",
+                  value: stats.agriBuyTotal,
+                  route: "/dashboard/customers",
+                },
+              ],
+              route: "/dashboard/customers",
+              icon: ShoppingBag,
+              ic: "amber",
+            },
+          ],
+        },
+        {
+          label: "Brand & Influencers",
+          combined: "category",
+          cards: [
+            {
+              title: "Brand",
+              items: [
+                {
+                  label: "Today",
+                  value: stats.brandsToday,
+                  route: "/dashboard/vendors?filter=today",
+                },
+                {
+                  label: "Total",
+                  value: stats.brandsTotal,
+                  route: "/dashboard/vendors",
+                },
+              ],
+              route: "/dashboard/vendors",
+              icon: Sparkles,
+              ic: "purple",
+            },
+            {
+              title: "Influencers",
+              items: [
+                {
+                  label: "Today",
+                  value: stats.influencersToday,
+                  route: "/dashboard/vendors?filter=today",
+                },
+                {
+                  label: "Total",
+                  value: stats.influencersTotal,
+                  route: "/dashboard/vendors",
+                },
+              ],
+              route: "/dashboard/vendors",
+              icon: UserCircle,
+              ic: "pink",
+            },
+          ],
+        },
+        {
+          label: "Entrepreneurs & Funders",
+          combined: "category",
+          cards: [
+            {
+              title: "Entrepreneurs",
+              items: [
+                {
+                  label: "Today",
+                  value: stats.entrepreneursToday,
+                  route: "/dashboard/vendors?filter=today",
+                },
+                {
+                  label: "Total",
+                  value: stats.entrepreneursTotal,
+                  route: "/dashboard/vendors",
+                },
+              ],
+              route: "/dashboard/vendors",
+              icon: Receipt,
+              ic: "coral",
+            },
+            {
+              title: "Funders",
+              items: [
+                {
+                  label: "Today",
+                  value: stats.fundersToday,
+                  route: "/dashboard/vendors?filter=today",
+                },
+                {
+                  label: "Total",
+                  value: stats.fundersTotal,
+                  route: "/dashboard/vendors",
+                },
+              ],
+              route: "/dashboard/vendors",
+              icon: Receipt,
+              ic: "amber",
+            },
+          ],
+        },
+      ],
+      quickLinks: [],
+    },
 
+    // ========================================
+    // USERS TAB
+    // ========================================
+
+    users: {
+      sections: [
         // USERS
         {
           label: "Users",
@@ -771,13 +1040,29 @@ const BrandoComponent = () => {
         {current.sections.map((section, sectionIdx) => (
           <div key={section.label}>
 
-            <div className="flex items-center justify-between mb-3">
-              <p className="text-[10px] sm:text-[11px] font-semibold text-white uppercase tracking-widest">
+            <div
+              className={`flex items-center mb-3 ${
+                section.combined
+                  ? "justify-center relative"
+                  : "justify-between"
+              }`}
+            >
+              <p
+                className={`font-semibold text-white uppercase tracking-widest ${
+                  section.combined
+                    ? "text-sm sm:text-base text-center"
+                    : "text-[10px] sm:text-[11px]"
+                }`}
+              >
                 {section.label}
               </p>
 
               {sectionIdx === 0 && autoRefresh && (
-                <div className="flex items-center gap-1">
+                <div
+                  className={`flex items-center gap-1 ${
+                    section.combined ? "absolute right-0" : ""
+                  }`}
+                >
                   <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
 
                   <span className="text-[9px] text-gray-500">
@@ -789,7 +1074,12 @@ const BrandoComponent = () => {
 
             {/* COMBINED HOSTEL CARD OR NORMAL CARDS */}
 
-            {section.combined ? (
+            {section.combined === "category" ? (
+              <CombinedCategoryCard
+                card={section}
+                navigate={navigate}
+              />
+            ) : section.combined ? (
               <CombinedHostelCard
                 card={section}
                 navigate={navigate}

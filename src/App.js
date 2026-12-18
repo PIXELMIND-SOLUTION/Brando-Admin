@@ -37,6 +37,7 @@ import SingleVendorProductOrders from "./views/products/SingleVendorProductOrder
 import Offers from "./pages/Offers";
 import PrivateRoute from "./components/PrivateRoute";
 import JobCategory from "./views/JobCategory";
+import AgriCategory from "./views/AgriCategory";
 
 const App = () => {
   return (
@@ -56,6 +57,7 @@ const App = () => {
           <Route path="category" element={<Category />} />
 
           <Route path="job-category" element={<JobCategory/>}/>
+          <Route path="agri-category" element={<AgriCategory />} />
 
           <Route path="create-product" element={<CreateProductAndCategory />} />
           <Route path="products" element={<AllProducts />} />
